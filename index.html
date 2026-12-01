@@ -161,6 +161,37 @@
       <div class="popular-schedule-list" id="popularScheduleList" aria-live="polite"></div>
     </section>
 
+    <section class="routes-card" id="routes" aria-label="Our routes">
+      <div class="routes-head">
+        <div class="routes-title">
+          <span class="routes-icon"><i></i></span>
+          <div>
+            <h2>Our routes</h2>
+            <p>Compare bus routes and fares across Kenya, Uganda, and Tanzania. Search your city pair, choose a date, and book your next journey with BUSCAR.</p>
+          </div>
+        </div>
+        <label class="route-search">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="routeSearch" placeholder="Search a route" aria-label="Search a route">
+        </label>
+      </div>
+      <div class="route-chips" id="routeChips"></div>
+      <nav class="route-seo-links" aria-label="Popular routes to book">
+        <a class="route-chip" data-from="NAIROBI" data-to="MOMBASA" href="routes/nairobi-to-mombasa.html">Nairobi to Mombasa bus tickets</a>
+        <a class="route-chip" data-from="NAIROBI" data-to="KAMPALA" href="routes/nairobi-to-kampala.html">Nairobi to Kampala bus</a>
+        <a class="route-chip" data-from="MOMBASA" data-to="KAMPALA" href="routes/mombasa-to-kampala.html">Mombasa to Kampala bus</a>
+        <a class="route-chip" data-from="NAIROBI" data-to="ENTEBBE" href="routes/nairobi-to-entebbe.html">Nairobi to Entebbe bus</a>
+        <a class="route-chip" data-from="NAIROBI" data-to="ARUSHA" href="routes/nairobi-to-arusha.html">Nairobi to Arusha bus</a>
+        <a class="route-chip" data-from="MOMBASA" data-to="DAR ES SALAAM" href="routes/mombasa-to-dar-es-salaam.html">Mombasa to Dar es Salaam bus</a>
+      </nav>
+      <div class="routes-more">
+        <button type="button" id="loadMore">Load more routes
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <a class="all-route-details" href="routes/">View all bus routes and fares</a>
+      </div>
+    </section>
+
     <div class="content-wrap">
       <section class="content-section" id="about">
         <h2>Amenities</h2>
@@ -224,37 +255,6 @@
         </div>
       </section>
     </div>
-
-    <section class="routes-card" id="routes" aria-label="Our routes">
-      <div class="routes-head">
-        <div class="routes-title">
-          <span class="routes-icon"><i></i></span>
-          <div>
-            <h2>Our routes</h2>
-            <p>Compare bus routes and fares across Kenya, Uganda, and Tanzania. Search your city pair, choose a date, and book your next journey with BUSCAR.</p>
-          </div>
-        </div>
-        <label class="route-search">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="routeSearch" placeholder="Search a route" aria-label="Search a route">
-        </label>
-      </div>
-      <div class="route-chips" id="routeChips"></div>
-      <nav class="route-seo-links" aria-label="Popular routes to book">
-        <a class="route-chip" data-from="NAIROBI" data-to="MOMBASA" href="routes/nairobi-to-mombasa.html">Nairobi to Mombasa bus tickets</a>
-        <a class="route-chip" data-from="NAIROBI" data-to="KAMPALA" href="routes/nairobi-to-kampala.html">Nairobi to Kampala bus</a>
-        <a class="route-chip" data-from="MOMBASA" data-to="KAMPALA" href="routes/mombasa-to-kampala.html">Mombasa to Kampala bus</a>
-        <a class="route-chip" data-from="NAIROBI" data-to="ENTEBBE" href="routes/nairobi-to-entebbe.html">Nairobi to Entebbe bus</a>
-        <a class="route-chip" data-from="NAIROBI" data-to="ARUSHA" href="routes/nairobi-to-arusha.html">Nairobi to Arusha bus</a>
-        <a class="route-chip" data-from="MOMBASA" data-to="DAR ES SALAAM" href="routes/mombasa-to-dar-es-salaam.html">Mombasa to Dar es Salaam bus</a>
-      </nav>
-      <div class="routes-more">
-        <button type="button" id="loadMore">Load more routes
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <a class="all-route-details" href="routes/">View all bus routes and fares</a>
-      </div>
-    </section>
 
     <section class="content-wrap content-section" aria-labelledby="booking-info-heading">
       <h2 id="booking-info-heading">Bus tickets and fares in Kenya and East Africa</h2>
