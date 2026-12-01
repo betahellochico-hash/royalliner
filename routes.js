@@ -2,7 +2,7 @@
    Each row is [origin, destination, VIP, Business, Normal]. */
 (() => {
   const FARE_ROWS = [
-    ['NAIROBI', 'MTITO ANDEI', 2500, 2200, 2000],
+    ['NAIROBI', 'MTITO ANDEI', 2200, 1700, 2200],
     ['NAIROBI', 'VOI', 2500, 2200, 2000],
     ['NAIROBI', 'KALOLENI', 2500, 2200, 2000],
     ['NAIROBI', 'MALINDI', 2800, 2500, 2200],
@@ -506,8 +506,7 @@
     ['NAKURU', 'GULU', 7000, 6200, 5500],
     ['GULU', 'NAKURU', 7000, 6200, 5500],
   ];
-  // Departure / arrival / duration for every route: [from, to, departure, arrival, duration].
-  // One standard service per route. To add more departures for a route, repeat its row with a different time.
+  // Departure / arrival / duration for standard routes: [from, to, departure, arrival, duration].
   const TIME_ROWS = [
     ['NAIROBI', 'MTITO ANDEI', '08:00 AM', '12:30 PM', '4h 30m'],
     ['NAIROBI', 'VOI', '08:00 AM', '02:00 PM', '6h 00m'],
@@ -1014,6 +1013,15 @@
     ['GULU', 'NAKURU', '02:00 PM', '05:00 AM', '15h 00m'],
   ];
 
+  // Confirmed services override generated departures for their route.
+  const APPROVED_SERVICE_ROWS = [
+    ['NAIROBI', 'MTITO ANDEI', '07:30 PM', '11h 30m', '42 SEATER premium class G7', { Vip: 3000, Bclass: 2500, Normal: 3000 }],
+    ['NAIROBI', 'MTITO ANDEI', '09:00 PM', '21h 00m', '42 SEATER Executive G3', { Vip: 3000, Bclass: 2500, Normal: 2500 }],
+    ['NAIROBI', 'MTITO ANDEI', '10:00 PM', '10h 00m', '46 SEATER A', { Vip: 2700, Bclass: 1700, Normal: 2200 }],
+    ['NAIROBI', 'MTITO ANDEI', '10:15 PM', '8h 45m', '42 SEATER premium class G7', { Vip: 2700, Bclass: 1900, Normal: 2400 }],
+    ['NAIROBI', 'MTITO ANDEI', '10:45 PM', '8h 15m', '48 seater k', { Vip: 2200, Bclass: 2500, Normal: 2200 }],
+  ];
+
   const DEFAULT_BUS = '46 seater A'; // shown for every service; change it here or per row if you add a bus column
   const SERVICE_DEPARTURES = ['08:00 AM', '11:00 AM', '04:00 PM', '09:30 PM'];
   const toMinutes = (time) => {
@@ -1034,6 +1042,7 @@
     return Number(h) * 60 + Number(m);
   };
   const routeKey = (from, to) => `${from.trim().toUpperCase()}|${to.trim().toUpperCase()}`;
+  const APPROVED_ROUTE_KEYS = new Set(APPROVED_SERVICE_ROWS.map(([from, to]) => routeKey(from, to)));
 
   const ROUTE_FARES = Object.create(null);
   const DEFAULT_FARES = { Vip: 2500, Bclass: 2200, Normal: 2000 };
@@ -1044,6 +1053,7 @@
   const SCHEDULES = Object.create(null);
   TIME_ROWS.forEach(([from, to, , , duration]) => {
     const key = routeKey(from, to);
+    if (APPROVED_ROUTE_KEYS.has(key)) return;
     if (!SCHEDULES[key]) SCHEDULES[key] = [];
     const durationMins = parseDuration(duration);
     SERVICE_DEPARTURES.forEach((depart) => {
@@ -1054,6 +1064,25 @@
         duration, durationMins, dayOffset: Math.floor(arrivalMins / 1440),
         fares: { ...(ROUTE_FARES[key] || DEFAULT_FARES) }
       });
+    });
+  });
+  APPROVED_SERVICE_ROWS.forEach(([from, to, depart, duration, bus, serviceFares]) => {
+    const key = routeKey(from, to);
+    if (!SCHEDULES[key]) SCHEDULES[key] = [];
+    const durationMins = parseDuration(duration);
+    const depMins = toMinutes(depart);
+    const arrivalMins = depMins + durationMins;
+    const routeFares = ROUTE_FARES[key] || DEFAULT_FARES;
+    const fallbackFare = serviceFares.Bclass ?? serviceFares.Normal ?? serviceFares.Vip ?? routeFares.Bclass;
+    SCHEDULES[key].push({
+      depart, arrive: formatTime(arrivalMins), depMins, arrMins: arrivalMins % 1440, bus,
+      duration, durationMins, dayOffset: Math.floor(arrivalMins / 1440),
+      fares: {
+        Vip: fallbackFare,
+        Bclass: fallbackFare,
+        Normal: fallbackFare,
+        ...serviceFares
+      }
     });
   });
 
