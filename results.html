@@ -923,7 +923,7 @@
         buildPanels();
         renderTrips();
         if (PREFERRED_DEPART && PREFERRED_BUS) {
-          const preferredTrip = trips.outbound.find((trip) => trip.depart === PREFERRED_DEPART && trip.bus === PREFERRED_BUS);
+          const preferredTrip = trips.outbound.find((trip) => trip.depart === PREFERRED_DEPART && trip.type === PREFERRED_BUS);
           if (preferredTrip) openSeats(preferredTrip.id);
           else showToast('That schedule is no longer available. Please choose another bus.');
         }
