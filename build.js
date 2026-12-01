@@ -25,7 +25,8 @@ const siteFiles = [
   'routes.js',
   'seat-map.js',
   'site.js',
-  'protection.js'
+  'protection.js',
+  'google25048b3e1b087136.html'
 ];
 
 fs.mkdirSync(output, { recursive: true });
