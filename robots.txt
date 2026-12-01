@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.buscarkenyaonline.co.ke/sitemap.xml
+Sitemap: https://www.bus-carsupport.com/sitemap.xml

@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const root = __dirname;
 const output = path.join(root, 'dist');
-const siteUrl = 'https://www.buscarkenyaonline.co.ke';
+const siteUrl = 'https://www.bus-carsupport.com';
 const siteFiles = [
   'index.html',
   'robots.txt',
@@ -124,7 +124,7 @@ fs.writeFileSync(
 
 const sitemapPath = path.join(output, 'sitemap.xml');
 let sitemap = fs.readFileSync(sitemapPath, 'utf8');
-sitemap = sitemap.replace(/\s*<url>\s*<loc>https:\/\/www\.buscarkenyaonline\.co\.ke\/routes\/[^<]+<\/loc>\s*<\/url>/g, '');
+sitemap = sitemap.replace(/\s*<url>\s*<loc>https:\/\/www\.bus-carsupport\.com\/routes\/[^<]+<\/loc>\s*<\/url>/g, '');
 sitemap = sitemap.replace('</urlset>', `  <url><loc>${siteUrl}/routes/</loc></url>\n</urlset>`);
 fs.writeFileSync(sitemapPath, sitemap);
 
