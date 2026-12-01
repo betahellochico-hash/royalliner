@@ -230,6 +230,8 @@
     const TRIP_TYPE = (params.get('trip') || 'one-way').toLowerCase() === 'round-trip' ? 'Round-Trip' : 'One-Way';
     const IS_ROUND_TRIP = TRIP_TYPE === 'Round-Trip' && !!RETURN_DATE && RETURN_DATE >= DATE;
     const VARIANT = Math.max(0, Number.parseInt(params.get('variant') || '0', 10) || 0);
+    const PREFERRED_DEPART = params.get('depart') || '';
+    const PREFERRED_BUS = params.get('bus') || '';
 
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -920,6 +922,11 @@
         allTrips = trips.outbound.concat(trips.returning);
         buildPanels();
         renderTrips();
+        if (PREFERRED_DEPART && PREFERRED_BUS) {
+          const preferredTrip = trips.outbound.find((trip) => trip.depart === PREFERRED_DEPART && trip.bus === PREFERRED_BUS);
+          if (preferredTrip) openSeats(preferredTrip.id);
+          else showToast('That schedule is no longer available. Please choose another bus.');
+        }
       }).catch((error) => {
         console.error('Unable to load route information:', error);
         foundEl.textContent = 'Route information unavailable';

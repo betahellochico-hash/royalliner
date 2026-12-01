@@ -149,6 +149,18 @@
       </form>
     </section>
 
+    <section class="popular-schedules" aria-labelledby="popularSchedulesTitle">
+      <div class="popular-schedules-heading">
+        <div>
+          <span class="popular-schedules-kicker">PLAN YOUR NEXT TRIP</span>
+          <h2 id="popularSchedulesTitle">Popular bus schedules</h2>
+          <p>Choose a route and coach to continue straight to seat selection.</p>
+        </div>
+      </div>
+      <div class="popular-route-filters" id="popularRouteFilters" role="group" aria-label="Choose a popular route"></div>
+      <div class="popular-schedule-list" id="popularScheduleList" aria-live="polite"></div>
+    </section>
+
     <div class="content-wrap">
       <section class="content-section" id="about">
         <h2>Amenities</h2>
@@ -317,6 +329,131 @@
   <script src="routes.js"></script>
   <script src="auth.js"></script>
   <script>
+    // Popular confirmed schedules link directly into that coach's seat selection.
+    (() => {
+      const routes = [
+        ['NAIROBI', 'MTITO ANDEI'],
+        ['NAIROBI', 'VOI'],
+        ['NAIROBI', 'MACHAKOS JUNCTION'],
+        ['NAIROBI', 'KILIFI'],
+        ['NAIROBI', 'TIMBONII'],
+        ['NAIROBI', 'GEDE'],
+        ['KALOLENI', 'MALINDI'],
+        ['MACHAKOS JUNCTION', 'MALINDI']
+      ];
+      const routeFilters = document.getElementById('popularRouteFilters');
+      const scheduleList = document.getElementById('popularScheduleList');
+      const routeData = window.BuscarRouteData;
+      const today = () => {
+        const date = new Date();
+        return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+      };
+      const cityLabel = (city) => city.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+      const money = (amount) => Number(amount).toLocaleString('en-KE');
+      const logo = 'public/logo-2.png';
+
+      function routeUrl(from, to, schedule) {
+        const query = new URLSearchParams({
+          from,
+          to,
+          date: today(),
+          trip: 'one-way',
+          variant: '0',
+          depart: schedule.depart,
+          bus: schedule.bus
+        });
+        return 'results.html?' + query.toString();
+      }
+
+      function renderSchedules(from, to) {
+        const schedules = routeData.getSchedules(from, to);
+        scheduleList.replaceChildren();
+        schedules.forEach((schedule) => {
+          const card = document.createElement('article');
+          card.className = 'popular-schedule-card';
+          const bus = document.createElement('div');
+          bus.className = 'popular-schedule-bus';
+          const image = document.createElement('img');
+          image.src = logo;
+          image.alt = '';
+          image.width = 48;
+          image.height = 48;
+          const busText = document.createElement('div');
+          const status = document.createElement('span');
+          status.className = 'popular-schedule-status';
+          status.textContent = 'Scheduled';
+          const busName = document.createElement('strong');
+          busName.textContent = schedule.bus;
+          busText.append(status, busName);
+          bus.append(image, busText);
+
+          const timing = document.createElement('div');
+          timing.className = 'popular-schedule-timing';
+          const departure = document.createElement('div');
+          departure.innerHTML = '<small>DEPARTURE</small>';
+          const departureTime = document.createElement('strong');
+          departureTime.textContent = schedule.depart;
+          const departureCity = document.createElement('span');
+          departureCity.textContent = cityLabel(from);
+          departure.append(departureTime, departureCity);
+          const journey = document.createElement('span');
+          journey.className = 'popular-schedule-duration';
+          journey.textContent = schedule.duration;
+          const arrival = document.createElement('div');
+          arrival.innerHTML = '<small>ARRIVAL</small>';
+          const arrivalTime = document.createElement('strong');
+          arrivalTime.textContent = schedule.arrive;
+          const arrivalCity = document.createElement('span');
+          arrivalCity.textContent = cityLabel(to);
+          arrival.append(arrivalTime, arrivalCity);
+          timing.append(departure, journey, arrival);
+
+          const fares = document.createElement('div');
+          fares.className = 'popular-schedule-fares';
+          [['VIP', schedule.fares.Vip], ['B-Class', schedule.fares.Bclass], ['Normal', schedule.fares.Normal]].forEach(([name, amount]) => {
+            const fare = document.createElement('span');
+            fare.textContent = name + ': ';
+            const value = document.createElement('strong');
+            value.textContent = 'KES ' + money(amount);
+            fare.append(value);
+            fares.append(fare);
+          });
+
+          const choose = document.createElement('a');
+          choose.className = 'popular-schedule-choose';
+          choose.href = routeUrl(from, to, schedule);
+          choose.textContent = 'Choose seats';
+          choose.setAttribute('aria-label', 'Choose seats for ' + schedule.bus + ', ' + from + ' to ' + to + ', departing ' + schedule.depart);
+          card.append(bus, timing, fares, choose);
+          scheduleList.append(card);
+        });
+        if (!schedules.length) {
+          const message = document.createElement('p');
+          message.className = 'popular-schedule-empty';
+          message.textContent = 'No confirmed schedules are available for this route right now.';
+          scheduleList.append(message);
+        }
+      }
+
+      routes.forEach(([from, to], index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'popular-route-filter' + (index === 0 ? ' is-active' : '');
+        button.textContent = cityLabel(from) + ' → ' + cityLabel(to);
+        button.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+        button.addEventListener('click', () => {
+          routeFilters.querySelectorAll('button').forEach((filter) => {
+            const active = filter === button;
+            filter.classList.toggle('is-active', active);
+            filter.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          renderSchedules(from, to);
+        });
+        routeFilters.append(button);
+      });
+      renderSchedules(routes[0][0], routes[0][1]);
+    })();
+
     // Hero background slideshow (hero-1 <-> hero-2)
     const slides = document.querySelectorAll('.hero-slide');
     let current = 0;

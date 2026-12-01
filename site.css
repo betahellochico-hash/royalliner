@@ -11,6 +11,41 @@ input, textarea, select, [contenteditable="true"], input *, textarea *, select *
 }
 body.is-leaving { opacity: 0; transition: opacity .18s ease; }
 
+.popular-schedules {
+  width: min(1280px, calc(100% - 40px));
+  margin: 28px auto 42px;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #e6e8ec;
+  background: #f5f6f8;
+}
+.popular-schedules-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.popular-schedules-kicker { color: #a71920; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; }
+.popular-schedules-heading h2 { margin: 5px 0 6px; color: #17191d; font: 800 clamp(21px, 3vw, 28px)/1.15 Lato, Inter, sans-serif; }
+.popular-schedules-heading p { margin: 0; color: #66707c; font-size: 13px; line-height: 1.5; }
+.popular-route-filters { display: flex; gap: 8px; overflow-x: auto; margin: 20px 0 14px; padding: 2px 1px 8px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.popular-route-filter { flex: 0 0 auto; min-height: 38px; padding: 0 14px; border: 1px solid #dfe2e7; border-radius: 999px; background: #fff; color: #404752; font: 700 11px Lato, Inter, sans-serif; cursor: pointer; touch-action: manipulation; transition: background .18s, border-color .18s, color .18s; }
+.popular-route-filter:hover, .popular-route-filter.is-active { border-color: #a71920; background: #a71920; color: #fff; }
+.popular-route-filter:focus-visible, .popular-schedule-choose:focus-visible { outline: 3px solid #e0a1a4; outline-offset: 3px; }
+.popular-schedule-list { display: grid; gap: 10px; }
+.popular-schedule-card { display: grid; grid-template-columns: minmax(155px, .85fr) minmax(300px, 1.5fr) minmax(150px, .75fr) auto; align-items: center; gap: clamp(12px, 2vw, 26px); min-width: 0; padding: 16px 18px; border: 1px solid #e0e3e8; background: #fff; box-shadow: 0 2px 7px rgba(17,24,39,.035); }
+.popular-schedule-bus { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.popular-schedule-bus img { flex: 0 0 46px; width: 46px; height: 46px; object-fit: contain; }
+.popular-schedule-bus > div { display: grid; gap: 5px; min-width: 0; }
+.popular-schedule-bus strong { overflow-wrap: anywhere; color: #252a32; font: 700 12px/1.35 Lato, Inter, sans-serif; }
+.popular-schedule-status { width: max-content; padding: 4px 8px; border-radius: 3px; background: #a71920; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
+.popular-schedule-timing { display: grid; grid-template-columns: minmax(85px, 1fr) minmax(70px, 1.4fr) minmax(85px, 1fr); align-items: center; gap: 12px; }
+.popular-schedule-timing > div { display: grid; gap: 4px; }
+.popular-schedule-timing small { color: #858b96; font-size: 8px; font-weight: 800; letter-spacing: .7px; }
+.popular-schedule-timing strong { color: #272b31; font-size: 15px; }
+.popular-schedule-timing div > span { color: #717985; font-size: 10px; }
+.popular-schedule-duration { display: flex; align-items: center; justify-content: center; gap: 8px; color: #78818d; font-size: 10px; white-space: nowrap; }
+.popular-schedule-duration::before, .popular-schedule-duration::after { height: 1px; flex: 1; background: #d7dbe1; content: ''; }
+.popular-schedule-fares { display: grid; gap: 4px; color: #79818c; font-size: 10px; white-space: nowrap; }
+.popular-schedule-fares strong { color: #353a42; font-size: 10px; }
+.popular-schedule-choose { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 17px; border-radius: 999px; background: #17191d; color: #fff; font: 700 11px Lato, Inter, sans-serif; white-space: nowrap; transition: background .18s, transform .18s; }
+.popular-schedule-choose:hover { transform: translateY(-1px); background: #a71920; }
+.popular-schedule-empty { margin: 0; padding: 22px; background: #fff; color: #5d6570; text-align: center; font-size: 13px; }
+
 .safety-banner {
   display: flex;
   align-items: center;
@@ -182,6 +217,18 @@ body.gallery-open { overflow: hidden; }
 .site-footer .footer-links a:hover { color: #e0a000; }
 
 @media (max-width: 700px) {
+  .popular-schedules { width: calc(100% - 24px); margin: 18px auto 30px; padding: 18px 14px; }
+  .popular-schedules-heading h2 { font-size: 22px; }
+  .popular-route-filters { margin-top: 16px; margin-right: -14px; padding-right: 14px; }
+  .popular-route-filter { min-height: 42px; padding: 0 13px; }
+  .popular-schedule-card { grid-template-columns: minmax(0, 1fr) auto; gap: 13px 10px; padding: 14px 12px; }
+  .popular-schedule-bus { grid-column: 1 / -1; }
+  .popular-schedule-bus img { width: 40px; height: 40px; flex-basis: 40px; }
+  .popular-schedule-timing { grid-column: 1 / -1; grid-row: 2; grid-template-columns: minmax(78px, 1fr) minmax(50px, .7fr) minmax(78px, 1fr); gap: 8px; }
+  .popular-schedule-fares { grid-column: 1; grid-row: 3; grid-template-columns: repeat(2, max-content); column-gap: 12px; }
+  .popular-schedule-choose { grid-column: 2; grid-row: 3; min-height: 42px; padding: 0 14px; }
+  .popular-schedule-duration { gap: 5px; font-size: 9px; }
+  .popular-schedule-timing strong { font-size: 14px; }
   .info-main { padding-top: 28px; }
   .info-grid { grid-template-columns: 1fr 1fr; }
   .gallery-heading { align-items: start; flex-direction: column; }
