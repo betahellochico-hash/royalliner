@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const root = __dirname;
 const output = path.join(root, 'dist');
-const siteUrl = 'https://royallinerbusbooking.co.ke';
+const siteUrl = 'https://www.royallinerbusbooking.co.ke';
 const siteFiles = [
   'index.html',
   'robots.txt',
