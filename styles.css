@@ -38,9 +38,9 @@ button, input { font: inherit; }
   align-items: center;
   gap: 20px;
 }
-.brand { display: flex; align-items: center; gap: 12px; flex: 0 0 200px; height: 100%; margin-left: -8px; }
-.brand-shield { width: 38px; height: 42px; object-fit: contain; display: block; flex: 0 0 38px; }
-.brand-text { display: flex; flex-direction: column; justify-content: center; gap: 3px; line-height: 1; }
+.brand { display: flex; align-items: center; gap: 12px; flex: 0 0 160px; height: 100%; margin-left: -8px; }
+.brand-shield { width: 148px; height: 58px; object-fit: contain; display: block; flex: 0 0 148px; }
+.brand-text { display: none; }
 .brand-name { font: 500 21px/1 Orbitron, Inter, sans-serif; letter-spacing: 1.5px; color: #d9a21b; }
 .brand-tagline { font: 500 7.5px/1 Orbitron, Inter, sans-serif; letter-spacing: 3.1px; color: #d9a21b; white-space: nowrap; }
 .main-nav { flex: 1; display: flex; align-items: center; justify-content: center; gap: 21px; white-space: nowrap; }
@@ -261,8 +261,8 @@ button, input { font: inherit; }
 }
 @media (max-width: 1050px) {
   .nav-wrap { gap: 12px; }
-  .brand { flex-basis: 150px; }
-  .brand-shield { width: 32px; height: 36px; flex-basis: 32px; }
+  .brand { flex-basis: 132px; }
+  .brand-shield { width: 128px; height: 52px; flex-basis: 128px; }
   .brand-name { font-size: 18px; }
   .brand-tagline { font-size: 6.5px; letter-spacing: 2.4px; }
   .main-nav { gap: 13px; }
@@ -282,8 +282,8 @@ button, input { font: inherit; }
     background: rgba(12, 14, 18, .54);
   }
   .nav-wrap { width: calc(100% - 28px); }
-  .brand { flex-basis: auto; margin-left: 0; }
-  .brand-shield { width: 30px; height: 34px; flex-basis: 30px; }
+  .brand { flex-basis: 128px; margin-left: 0; }
+  .brand-shield { width: 124px; height: 50px; flex-basis: 124px; }
   .brand-name { font-size: 17px; }
   .nav-actions { order: 1; margin-left: auto; }
   .menu-toggle { display: grid; place-items: center; order: 2; flex: 0 0 40px; width: 40px; height: 44px; margin-left: 0; padding: 7px; border: 0; border-radius: 8px; background: transparent; color: #171717; cursor: pointer; }
@@ -349,7 +349,8 @@ button, input { font: inherit; }
   .footer-bottom { flex-wrap: wrap; justify-content: center; }
 }
 @media (max-width: 460px) {
-  .brand-shield { width: 26px; height: 30px; flex-basis: 26px; }
+  .brand { flex-basis: 104px; }
+  .brand-shield { width: 100px; height: 44px; flex-basis: 100px; }
   .brand-name { font-size: 15px; }
   .brand-tagline { font-size: 5.5px; letter-spacing: 1.8px; }
   .language { width: 19px; height: 19px; }
@@ -371,7 +372,8 @@ button, input { font: inherit; }
 }
 @media (max-width: 360px) {
   .nav-wrap { gap: 8px; }
-  .brand { gap: 8px; }
+  .brand { gap: 8px; flex-basis: 92px; }
+  .brand-shield { width: 88px; height: 40px; flex-basis: 88px; }
   .brand-tagline { font-size: 5px; letter-spacing: .8px; }
   .nav-actions { gap: 6px; }
   .account-btn { padding: 8px; }

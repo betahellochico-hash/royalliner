@@ -33,7 +33,7 @@
       <button class="auth-close" type="button" aria-label="Close sign in">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
-      <img class="auth-logo" src="${LOGO}" alt="BUSCAR">
+      <img class="auth-logo" src="${LOGO}" alt="Royal Liner Express">
       <h2 class="auth-title" id="authTitle">SIGN IN</h2>
 
       <form id="authForm" novalidate>
