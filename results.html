@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Available Buses — BUSCAR</title>
+  <title>Available Buses — Royal Liner</title>
   <meta name="robots" content="noindex,follow">
   <link rel="icon" type="image/png" href="public/logo-2.png">
   <!-- styles.css = shared header/base, results.css = this page, seats.css = seat panel + seat map -->
@@ -17,10 +17,10 @@
 <body class="results-page">
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="index.html" aria-label="Buscar home">
+      <a class="brand" href="index.html" aria-label="Royal Liner home">
         <img class="brand-shield" src="public/logo-2.png" alt="">
         <span class="brand-text">
-          <span class="brand-name">BUSCAR</span>
+          <span class="brand-name">Royal Liner</span>
           <span class="brand-tagline">EAGLE ABOVE THE REST</span>
         </span>
       </a>
@@ -41,7 +41,7 @@
       </div>
     </div>
   </header>
-  <div class="safety-banner"><strong>best traveler:</strong> availability is confirmed manually. Do not pay through unverified links. <a href="contact.html">Contact BUSCAR</a>.</div>
+  <div class="safety-banner"><strong>best traveler:</strong> availability is confirmed manually. Do not pay through unverified links. <a href="contact.html">Contact Royal Liner</a>.</div>
 
   <!-- Dark trip bar -->
   <section class="trip-bar" aria-label="Trip summary">
@@ -243,7 +243,7 @@
     document.getElementById('returnDateText').textContent = 'Travel date: ' + (RETURN_DATE || '');
     document.getElementById('returnLegSection').hidden = !IS_ROUND_TRIP;
     document.getElementById('itinerarySummary').hidden = !IS_ROUND_TRIP;
-    document.title = (FROM && TO ? FROM + ' → ' + TO + ' — ' : '') + 'BUSCAR';
+    document.title = (FROM && TO ? FROM + ' → ' + TO + ' — ' : '') + 'Royal Liner';
 
     /* ---------- Static route data ---------- */
     const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -828,7 +828,7 @@
         '• *Special Medical Needs:* _' + safe(passengerInfo.medical) + '_'
       ];
       const messageLines = [
-        '*━━━━━━━━━━━━━━━━━━━━━*', '*BUSCAR*', '_Coach booking request_', '*━━━━━━━━━━━━━━━━━━━━━*',
+        '*━━━━━━━━━━━━━━━━━━━━━*', '*Royal Liner*', '_Coach booking request_', '*━━━━━━━━━━━━━━━━━━━━━*',
         '', '*BOOKING REQUEST*', 'Reference: ' + bookingId, '---------------------------------------------',
         '*Route:* _' + (IS_ROUND_TRIP ? FROM + ' to ' + TO + ' and return' : outbound.from + ' to ' + outbound.to) + '_',
         '*Trip Type:* _' + TRIP_TYPE + '_'
@@ -864,7 +864,7 @@
       bookingProgress.hidden = false;
       contBtn.disabled = true;
       window.setTimeout(() => {
-        bookingProgressMessage.textContent = 'Your booking request is opening in WhatsApp. Confirm availability and payment details with the BUSCAR team.';
+        bookingProgressMessage.textContent = 'Your booking request is opening in WhatsApp. Confirm availability and payment details with the Royal Liner team.';
       }, 650);
       window.BuscarSite.trackWhatsAppRedirect({
         source: 'booking',

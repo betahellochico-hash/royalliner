@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700&family=Orbitron:wght@600;800&display=swap');
 
 :root {
-  --red: #a71920;
-  --deep-red: #821315;
+  --red: #7626a6;
+  --deep-red: #4c176b;
   --gold: #e0a000;
   --text: #101010;
   --muted: #657080;
@@ -51,7 +51,7 @@ button, input { font: inherit; }
 .language img { width: 25px; height: 25px; object-fit: contain; display: block; }
 .support { display: flex; align-items: center; gap: 6px; font: 700 14px/1 Lato, Inter, Arial, sans-serif; }
 .help-mark { width: 14px; height: 14px; border-radius: 50%; display: inline-grid; place-items: center; background: #111; color: #fff; font-size: 10px; font-weight: 800; }
-.account-btn, .search-btn { color: #fff; background: #171717; border-radius: 28px; font-weight: 700; }
+.account-btn, .search-btn { color: #fff; background: var(--red); border-radius: 28px; font-weight: 700; }
 .account-btn { padding: 11px 21px; font: 700 14px/1 Lato, Inter, Arial, sans-serif; }
 .menu-toggle { display: none; }
 .menu-sheet-head { display: none; }
@@ -61,7 +61,7 @@ button, input { font: inherit; }
   height: 400px;
   position: relative;
   overflow: hidden;
-  background-color: #8f161a;
+  background-color: #4c176b;
 }
 .hero-slide {
   position: absolute;
@@ -76,7 +76,7 @@ button, input { font: inherit; }
 .hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(133, 17, 20, .98) 0%, rgba(151, 23, 29, .96) 37%, rgba(157, 29, 36, .75) 58%, rgba(40, 25, 27, .2) 100%);
+  background: linear-gradient(90deg, rgba(76, 23, 107, .98) 0%, rgba(111, 38, 166, .96) 37%, rgba(154, 81, 192, .75) 58%, rgba(40, 25, 27, .2) 100%);
 }
 .hero-inner { width: min(1300px, calc(100% - 36px)); height: 100%; margin: 0 auto; position: relative; }
 
@@ -146,7 +146,7 @@ button, input { font: inherit; }
 .field-content input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #111; font-size: 14px; font-weight: 600; padding: 0; }
 .field-content input::placeholder { color: #9aa5b5; font-weight: 400; }
 .search-btn { border: 0; padding: 16px 28px; cursor: pointer; font-size: 14px; min-width: 140px; }
-.search-btn:hover, .account-btn:hover { background: #353535; }
+.search-btn:hover, .account-btn:hover { background: var(--deep-red); }
 
 /* ---------- Content ---------- */
 .content-wrap { width: min(1300px, calc(100% - 36px)); margin: 22px auto 0; }
@@ -183,7 +183,7 @@ button, input { font: inherit; }
 
 .chat-button { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: grid; width: 56px; height: 56px; place-items: center; border: 1px solid #ffffff; border-radius: 50%; background: #168b52; color: #fff; box-shadow: 0 8px 28px #1a1a1a26; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
 .chat-button:hover { transform: translateY(-3px); box-shadow: 0 12px 32px #1a1a1a33; }
-.chat-button:focus-visible { outline: 3px solid #a71920; outline-offset: 3px; }
+.chat-button:focus-visible { outline: 3px solid #7626a6; outline-offset: 3px; }
 .chat-icon { width: 26px; height: 26px; display: grid; place-items: center; color: #fff; }
 .chat-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -191,9 +191,9 @@ button, input { font: inherit; }
 /* ---------- Search bar highlight + shimmer ---------- */
 .booking-shell.flash { animation: shellFlash 1.8s ease-out; }
 @keyframes shellFlash {
-  0%   { box-shadow: 0 0 0 0 rgba(167,25,32,.55); }
-  40%  { box-shadow: 0 0 0 7px rgba(167,25,32,.28); }
-  100% { box-shadow: 0 0 0 0 rgba(167,25,32,0); }
+  0%   { box-shadow: 0 0 0 0 rgba(118,38,166,.55); }
+  40%  { box-shadow: 0 0 0 7px rgba(118,38,166,.28); }
+  100% { box-shadow: 0 0 0 0 rgba(118,38,166,0); }
 }
 .route-chip.skeleton {
   width: var(--w, 180px);
@@ -322,7 +322,7 @@ button, input { font: inherit; }
   .account-btn { padding: 9px 13px; font-size: 11px; }
   .hero { height: 310px; }
   .hero-slide { background-position: 70% center; }
-  .hero-shade { background: linear-gradient(90deg, rgba(133,17,20,.97), rgba(151,23,29,.82) 58%, rgba(40,25,27,.25)); }
+  .hero-shade { background: linear-gradient(90deg, rgba(76,23,107,.97), rgba(111,38,166,.82) 58%, rgba(40,25,27,.25)); }
   .routes { left: 0; top: 42px; transform: scale(.78); transform-origin: top left; }
   .hero-logo { left: auto; right: 0; top: 150px; width: 205px; height: 90px; }
   .booking-shell { margin-top: -45px; width: calc(100% - 24px); }

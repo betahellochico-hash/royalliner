@@ -292,7 +292,7 @@
     sheetLogo.src = 'public/logo-2.png';
     sheetLogo.alt = '';
     const sheetTitle = document.createElement('strong');
-    sheetTitle.textContent = 'BUSCAR';
+    sheetTitle.textContent = 'Royal Liner';
     sheetBrand.append(sheetLogo, sheetTitle);
     const closeButton = document.createElement('button');
     closeButton.className = 'menu-sheet-close';
@@ -410,7 +410,7 @@
         <button class="safety-dialog-close" type="button" aria-label="Close notice">&times;</button>
         <img src="public/logo-2.png" alt="Royal Liner Express">
         <h2 id="safetyTitle">Please book safely</h2>
-        <p>Bookings are confirmed manually. Do not pay through unverified links or send money before BUSCAR confirms your trip. <span data-whatsapp-contact hidden>WhatsApp contact number: <strong data-whatsapp-number></strong>.</span></p>
+        <p>Bookings are confirmed manually. Do not pay through unverified links or send money before Royal Liner confirms your trip. <span data-whatsapp-contact hidden>WhatsApp contact number: <strong data-whatsapp-number></strong>.</span></p>
         <div class="safety-dialog-actions">
           <button type="button" data-dismiss>Continue to site</button>
         </div>

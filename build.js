@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const root = __dirname;
 const output = path.join(root, 'dist');
-const siteUrl = 'https://www.bus-carsupport.com';
+const siteUrl = 'https://royallinerbusbooking.co.ke';
 const siteFiles = [
   'index.html',
   'robots.txt',
@@ -26,7 +26,8 @@ const siteFiles = [
   'seat-map.js',
   'site.js',
   'protection.js',
-  'google25048b3e1b087136.html'
+  'google25048b3e1b087136.html',
+  'google5c8f0485fca1f046.html'
 ];
 
 fs.mkdirSync(output, { recursive: true });
@@ -111,12 +112,12 @@ for (const route of routePairs) {
 })();`;
   fs.writeFileSync(
     path.join(routeDirectory, `${slug}.html`),
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opening BUSCAR booking results</title></head><body><p>Opening booking results. <a href="../results.html?from=${encodeURIComponent(from)}&amp;to=${encodeURIComponent(to)}&amp;trip=one-way&amp;variant=0">Continue to booking</a></p><script>${redirectScript}</script></body></html>`
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opening Royal Liner booking results</title></head><body><p>Opening booking results. <a href="../results.html?from=${encodeURIComponent(from)}&amp;to=${encodeURIComponent(to)}&amp;trip=one-way&amp;variant=0">Continue to booking</a></p><script>${redirectScript}</script></body></html>`
   );
   routeLinks.push(`<li><a class="route-booking-link" data-from="${escapeHtml(from)}" data-to="${escapeHtml(to)}" href="${slug}.html">Bus tickets from ${escapeHtml(fromName)} to ${escapeHtml(toName)}</a></li>`);
 }
 
-const routeIndex = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Choose a Bus Route | BUSCAR</title><meta name="description" content="Choose a BUSCAR route and go directly to available booking results."><link rel="canonical" href="${siteUrl}/routes/"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../route-page.css"></head><body><main class="route-page"><nav class="route-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><span>Routes</span></nav><h1>Choose a route to book</h1><p class="route-intro">Select your route to view available buses and start a booking request.</p><ul class="route-directory">${routeLinks.join('\n')}</ul><a class="route-cta" href="../index.html#ticket">Search a trip</a></main>${bookingLinkScript}</body></html>`;
+const routeIndex = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Choose a Bus Route | Royal Liner</title><meta name="description" content="Choose a Royal Liner route and go directly to available booking results."><link rel="canonical" href="${siteUrl}/routes/"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../route-page.css"></head><body><main class="route-page"><nav class="route-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><span>Routes</span></nav><h1>Choose a route to book</h1><p class="route-intro">Select your route to view available buses and start a booking request.</p><ul class="route-directory">${routeLinks.join('\n')}</ul><a class="route-cta" href="../index.html#ticket">Search a trip</a></main>${bookingLinkScript}</body></html>`;
 fs.writeFileSync(
   path.join(routeDirectory, 'index.html'),
   routeIndex.replace('</head>', '<script src="../protection.js" defer></script></head>')

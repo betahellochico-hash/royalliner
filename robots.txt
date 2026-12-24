@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.bus-carsupport.com/sitemap.xml
+Sitemap: https://royallinerbusbooking.co.ke/sitemap.xml
