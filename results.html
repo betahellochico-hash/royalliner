@@ -210,8 +210,8 @@
   <div class="booking-progress" id="bookingProgress" role="dialog" aria-modal="true" aria-labelledby="bookingProgressTitle" aria-describedby="bookingProgressMessage" hidden>
     <div class="booking-progress-card">
       <span class="booking-progress-spinner" aria-hidden="true"></span>
-      <h2 id="bookingProgressTitle">Opening WhatsApp</h2>
-      <p id="bookingProgressMessage" role="status" aria-live="polite">Please wait while we open your booking request in WhatsApp.</p>
+      <h2 id="bookingProgressTitle">Pay</h2>
+      <p id="bookingProgressMessage" role="status" aria-live="polite">Loading…</p>
     </div>
   </div>
 
@@ -863,9 +863,6 @@
       bookingContactHelp.textContent = `Opening WhatsApp booking request ${bookingId}…`;
       bookingProgress.hidden = false;
       contBtn.disabled = true;
-      window.setTimeout(() => {
-        bookingProgressMessage.textContent = 'Your booking request is opening in WhatsApp. Confirm availability and payment details with the Royal Liner team.';
-      }, 650);
       window.BuscarSite.trackWhatsAppRedirect({
         source: 'booking',
         route: IS_ROUND_TRIP ? `${FROM} to ${TO} and return` : `${outbound.from} to ${outbound.to}`,
