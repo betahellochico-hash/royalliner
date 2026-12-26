@@ -860,7 +860,7 @@
       const bookingProgress = document.getElementById('bookingProgress');
       const bookingProgressMessage = document.getElementById('bookingProgressMessage');
       const whatsappWindow = window.open('about:blank', '_blank');
-      bookingContactHelp.textContent = `Opening WhatsApp booking request ${bookingId}…`;
+      bookingContactHelp.textContent = `Pay — Loading… (${bookingId})`;
       bookingProgress.hidden = false;
       contBtn.disabled = true;
       window.BuscarSite.trackWhatsAppRedirect({
